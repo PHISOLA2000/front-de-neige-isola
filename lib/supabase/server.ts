@@ -27,7 +27,7 @@ export async function createClient() {
 
 /** Client administrateur (clé secrète). À n'utiliser qu'après avoir vérifié le rôle admin. */
 export function createAdminClient() {
-  const secret = process.env.SUPABASE_SECRET_KEY;
+  const secret = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!secret) throw new Error("SUPABASE_SECRET_KEY manquante");
   return createSupabaseClient(SUPABASE_URL, secret, {
     auth: { autoRefreshToken: false, persistSession: false },
